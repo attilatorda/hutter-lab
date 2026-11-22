@@ -14,14 +14,15 @@ I'd like to submit a result for the Large Text Compression Benchmark.
   preceded by reversible text transforms (word capitalisation flags, newline+indentation tokens,
   and a 12,000-word alphabetically ordered dictionary stored in the archive).
 - **Download / source:** {{PUBLIC_URL}} (MIT license)
-- **enwik8:** {{ENWIK8_BYTES}} bytes
-- **enwik9:** {{ENWIK9_BYTES}} bytes
+- **enwik8:** 19,135,536 bytes
+- **enwik9:** 159,622,558 bytes
 - **Decompressor size:** 37,803 bytes (zip of the C++ source; build command in BUILD.txt)
-- **Total (enwik9 + decompressor):** {{TOTAL_BYTES}} bytes
+- **Total (enwik9 + decompressor):** 159,660,361 bytes
 - **Options:** `hlab pack "case:word+space:nl:8+dict:alpha:12000" cm:26:31 enwik9 enwik9.hl`;
   decompression takes no options: `hlab unpack enwik9.hl enwik9.out`
-- **Time (enwik9):** compression {{C_TIME}}, decompression {{D_TIME}} (single thread)
-- **Memory (enwik9):** {{C_MEM}} compression, {{D_MEM}} decompression (peak working set)
+- **Time (enwik8):** compression 405 s, decompression 406 s; memory 3,208 / 3,240 MiB
+- **Time (enwik9):** compression 3,835 s (64 min), decompression 3,609 s (60 min) (single thread)
+- **Memory (enwik9):** 4,287 MiB compression, 4,683 MiB decompression (peak working set)
 - **Test machine:** AMD Ryzen 5 2600X (6 cores), 16 GB RAM, Windows 10 Pro 64-bit, g++ 13.2 (MinGW-w64), -O2
 
 Decompression was verified by SHA-256 against the original enwik9 and enwik8.

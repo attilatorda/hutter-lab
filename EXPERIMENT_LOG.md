@@ -233,3 +233,21 @@ Times are wall-clock and noisy (other runs sometimes shared the CPU); sizes are 
 * **Follow-ups.** Orderings that keep *both* the first letter and morphology (e.g. group by first
   letter, then by stem); semantic clustering of words (paq8hp-style); embed the dictionary in the
   decompressor for enwik9.
+
+## LTCB-01 — Large Text Compression Benchmark entry: hlab 0.2 on enwik8 and enwik9
+* **Goal.** Produce a verified, submittable benchmark result with the best configuration found.
+* **Tuning (enwik8, compress only):** HIST (flag 16) −2.48% (19,486,044 vs 19,981,964 B);
+  dict 20K +0.07% vs 12K; table bits 25/26 initially gave identical output — **bug**: bucket
+  indices used only 24 hash bits. Fixed without changing results for ≤ 24 bits (regression check:
+  cm:22:15 on enwik6 still 231,248 B). After the fix: 2^25 19,289,696 B, 2^26 19,135,536 B.
+* **Final configuration:** `hlab pack "case:word+space:nl:8+dict:alpha:12000" cm:26:31`.
+* **Results (separate processes, SHA-256 verified):**
+
+| file | archive | compress | decompress | peak memory (c / d) |
+|---|---:|---:|---:|---:|
+| enwik8 | 19,135,536 | 405 s | 406 s | 3,208 / 3,240 MiB |
+| enwik9 | 159,622,558 | 3,835 s | 3,609 s | 4,287 / 4,683 MiB |
+
+  Decompressor = zip of source: 37,803 bytes → LTCB total **159,660,361**.
+* **Context.** Ahead of lpaq1 (164,515,595) and paq9a (165,207,117) on the LTCB table; ≈ #90 of
+  ~245 entries. The Hutter record (100,424,672 incl. compressor) is 37% smaller.

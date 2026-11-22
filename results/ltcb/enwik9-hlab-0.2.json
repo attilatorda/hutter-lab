@@ -1,0 +1,16 @@
+{
+  "label": "enwik9-hlab-0.2",
+  "input": "enwik9",
+  "input_bytes": 1000000000,
+  "pipeline": "case:word+space:nl:8+dict:alpha:12000",
+  "codec": "cm:26:31",
+  "archive_bytes": 159622558,
+  "compress_seconds": 3834.6,
+  "decompress_seconds": 3608.9,
+  "compress_peak_bytes": 4495450112,
+  "decompress_peak_bytes": 4910178304,
+  "sha256_verified": true,
+  "hlab_binary_sha256": "9de36dd99583",
+  "machine": "AMD64 Family 23 Model 8 Stepping 2, AuthenticAMD | Windows-10-10.0.19045-SP0",
+  "timestamp": "2026-11-22T23:24:05"
+}

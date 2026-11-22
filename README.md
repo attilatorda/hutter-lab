@@ -8,8 +8,10 @@ implemented as small reversible components, tested for exact round trips, measur
 coders on several datasets, and documented whether they win or lose.
 
 > **Status (2026-11-22, end of session 1):** research infrastructure, 7 experiments (~1,000
-> verified runs), a context-mixing baseline (`hcm`). Best enwik8 result: **19,981,964 bytes**
-> (`case:word+space:nl:8+dict:alpha:12000` + `cm:24:15`; xz -9e: 24,831,648). **No Hutter Prize
+> verified runs), a context-mixing compressor (`hcm`). Large Text Compression Benchmark entry
+> prepared: **enwik9 159,622,558 bytes, enwik8 19,135,536 bytes** (`hlab pack
+> "case:word+space:nl:8+dict:alpha:12000" cm:26:31`; decompressor source zip 37,803 bytes) —
+> see [CURRENT_BEST.md](CURRENT_BEST.md). **No Hutter Prize
 > candidate exists**: the official record is 100,424,672 bytes for *enwik9* (fx2-cmix-T, 2026) and
 > pending entries reach ~93.4 MB — see [docs/hutter-prize/RULES_AND_RECORD.md](docs/hutter-prize/RULES_AND_RECORD.md)
 > and [docs/research/STRATEGY.md](docs/research/STRATEGY.md).
