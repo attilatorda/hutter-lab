@@ -1,0 +1,18 @@
+# build outputs
+build/
+build-*/
+*.exe
+*.o
+*.a
+
+# datasets are downloaded by scripts/download/fetch_datasets.py and never committed
+benchmarks/datasets/*
+!benchmarks/datasets/README.md
+
+# python
+__pycache__/
+*.pyc
+
+# editor
+.vscode/
+.idea/

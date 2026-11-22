@@ -1,0 +1,9 @@
+{
+  "experiment_id": "EXP-0001",
+  "name": "baselines",
+  "track": "M2-baselines",
+  "hypothesis": "Establish reference sizes: static order-0 Huffman < adaptive order-k arithmetic coding < dictionary/BWT compressors < context mixing on text; random data is incompressible for all.",
+  "datasets": ["artificial", "random1m", "alice29", "lcet10", "plrabn12", "cp.html", "fields.c", "xargs.1", "kennedy.xls", "json", "enwik6", "enwik7"],
+  "transforms": ["none"],
+  "codecs": ["store", "huff0", "ac0", "ac1", "ac2", "cm:22", "gzip", "bzip2", "xz", "brotli"]
+}

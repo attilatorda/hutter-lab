@@ -1,0 +1,9 @@
+{
+  "experiment_id": "EXP-0004",
+  "name": "hcm-feature-ablation",
+  "track": "C-statistical-prediction",
+  "hypothesis": "On enwik6, wiki-structure contexts (TEXT) and a second mixer (MIX2) each gain ~1.5-2%, SPARSE helps only together with MIX2, and case-folded contexts (FOLD) do not help because the word model is already case-insensitive. These effects should hold on enwik7 and on non-wiki text.",
+  "datasets": ["enwik7", "lcet10", "alice29", "cp.html", "fields.c", "json"],
+  "transforms": ["none"],
+  "codecs": ["cm:22:0", "cm:22:1", "cm:22:2", "cm:22:4", "cm:22:8", "cm:22:12", "cm:22:14", "cm:22:15"]
+}

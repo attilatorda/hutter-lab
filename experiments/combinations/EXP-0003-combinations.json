@@ -1,0 +1,18 @@
+{
+  "experiment_id": "EXP-0003",
+  "name": "pairwise-and-higher-combinations",
+  "track": "M8-combinations",
+  "hypothesis": "Transform effects are not additive. (1) case folding before a word dictionary raises dictionary coverage, so case:word+dict:alpha beats dict:alpha alone for every coder (positive interaction); (2) punctuation/sentence folding stays harmful for CM in any combination; (3) space:nl is roughly additive with everything.",
+  "datasets": ["enwik7", "lcet10"],
+  "transforms": ["none", "case:word", "punct:pair:,.;:?!", "sent:x:.", "space:nl:8", "dict:alpha:4096",
+    "sent:x:.+case:word",
+    "case:word+punct:pair:,.;:?!",
+    "case:word+space:nl:8",
+    "case:word+dict:alpha:4096",
+    "dict:alpha:4096+case:word",
+    "space:nl:8+dict:alpha:4096",
+    "punct:pair:,.;:?!+dict:alpha:4096",
+    "case:word+space:nl:8+dict:alpha:4096",
+    "sent:x:.+case:word+punct:pair:,.;:?!+space:nl:8+dict:alpha:4096"],
+  "codecs": ["huff0", "ac2", "cm:22", "cm:22:14", "gzip", "xz"]
+}

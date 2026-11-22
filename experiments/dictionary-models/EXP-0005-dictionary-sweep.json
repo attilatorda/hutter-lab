@@ -1,0 +1,10 @@
+{
+  "experiment_id": "EXP-0005",
+  "name": "dictionary-size-and-order",
+  "track": "B-tokenization-dictionaries",
+  "hypothesis": "For CM, the benefit of word codes depends on code ordering (alpha > freq, seen in EXP-0002) and grows with dictionary size until code bytes stop carrying letter information; for weak coders bigger is simply better.",
+  "datasets": ["enwik7"],
+  "transforms": ["none", "dict:alpha:1024", "dict:alpha:2048", "dict:alpha:4096", "dict:alpha:8192", "dict:alpha:12000",
+                 "dict:freq:1024", "dict:freq:12000", "case:word+dict:alpha:12000"],
+  "codecs": ["ac2", "cm:22", "cm:22:14", "xz"]
+}

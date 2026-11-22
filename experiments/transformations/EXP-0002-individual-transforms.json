@@ -1,0 +1,13 @@
+{
+  "experiment_id": "EXP-0002",
+  "name": "individual-transforms",
+  "track": "A/B-transforms",
+  "hypothesis": "Each reversible text transform reduces the coded size for at least the weak (order-0/order-2) coders; for strong context models (CM, and partly xz/bzip2) gains are smaller or negative because the model already predicts the removed redundancy, while markers displace useful context.",
+  "datasets": ["enwik7", "alice29", "lcet10"],
+  "transforms": ["none",
+    "case:char", "case:dbl", "case:word", "case:span", "case:pred:1", "case:pred:2", "case:pred:3",
+    "punct:pair:,", "punct:exc:,", "punct:side:,", "punct:pair:,;:", "punct:pair:,.;:?!",
+    "sent:fold:.", "sent:fold:.?!", "sent:x:.", "sent:x:.?!",
+    "space:nl:8", "dict:freq:4096", "dict:alpha:4096"],
+  "codecs": ["huff0", "ac0", "ac2", "cm:22", "gzip", "bzip2", "xz"]
+}

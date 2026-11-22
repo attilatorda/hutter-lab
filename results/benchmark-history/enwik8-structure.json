@@ -1,0 +1,196 @@
+{
+ "file": "enwik8",
+ "bytes": 100000000,
+ "pages": 12347,
+ "redirect_pages": 3664,
+ "text_body_bytes": 95356115,
+ "non_text_bytes": 4643885,
+ "text_categories": {
+  "internal_links [[...]]": {
+   "count": 937694,
+   "bytes": 19315245
+  },
+  "external_links [http...]": {
+   "count": 48389,
+   "bytes": 3760442
+  },
+  "bare_urls": {
+   "count": 50755,
+   "bytes": 2327506
+  },
+  "templates {{...}} (non-nested)": {
+   "count": 39093,
+   "bytes": 2221637
+  },
+  "tables {| ... |}": {
+   "count": 2053,
+   "bytes": 3158470
+  },
+  "html_entities &...;": {
+   "count": 478167,
+   "bytes": 2355804
+  },
+  "escaped_tags &lt;...&gt;": {
+   "count": 102806,
+   "bytes": 1189424
+  },
+  "ref_blocks &lt;ref&gt;...&lt;/ref&gt;": {
+   "count": 1156,
+   "bytes": 225019
+  },
+  "headings ==...==": {
+   "count": 60638,
+   "bytes": 1327906
+  },
+  "bold/italic quotes '' '''": {
+   "count": 374070,
+   "bytes": 844093
+  },
+  "category_links": {
+   "count": 24967,
+   "bytes": 921883
+  },
+  "interlanguage_links": {
+   "count": 95513,
+   "bytes": 2063780
+  },
+  "numbers": {
+   "count": 600501,
+   "bytes": 1809537
+  },
+  "years (1000-2099)": {
+   "count": 199090,
+   "bytes": 796360
+  },
+  "non_ascii_bytes": {
+   "count": 122417,
+   "bytes": 673369
+  },
+  "list_items (lines starting * or #)": {
+   "count": 239281,
+   "bytes": 19951775
+  }
+ },
+ "metadata_fields": {
+  "title": {
+   "count": 12347,
+   "bytes": 382551
+  },
+  "id_elements (page+revision+contributor)": {
+   "count": 34078,
+   "bytes": 507406
+  },
+  "timestamp": {
+   "count": 12347,
+   "bytes": 530921
+  },
+  "username": {
+   "count": 9384,
+   "bytes": 280784
+  },
+  "ip": {
+   "count": 2963,
+   "bytes": 68593
+  },
+  "comment": {
+   "count": 10043,
+   "bytes": 582079
+  },
+  "minor": {
+   "count": 5665,
+   "bytes": 50985
+  }
+ },
+ "xml_indent_depths": {
+  "1": 12,
+  "2": 24695,
+  "4": 49554,
+  "6": 77464,
+  "8": 21731
+ },
+ "text_words": 14058733,
+ "text_words_capitalized": 2869156,
+ "text_words_allcaps": 195799,
+ "top_contexts_before_capital": [
+  [
+   "[[",
+   543812
+  ],
+  [
+   "e ",
+   249627
+  ],
+  [
+   ". ",
+   238395
+  ],
+  [
+   "n ",
+   148386
+  ],
+  [
+   "d ",
+   110227
+  ],
+  [
+   "f ",
+   108217
+  ],
+  [
+   ", ",
+   95320
+  ],
+  [
+   "\n\n",
+   87403
+  ],
+  [
+   "''",
+   72742
+  ],
+  [
+   "s ",
+   70228
+  ],
+  [
+   "t ",
+   69594
+  ],
+  [
+   "l ",
+   69530
+  ],
+  [
+   "  ",
+   63961
+  ],
+  [
+   "r ",
+   58253
+  ],
+  [
+   "y ",
+   57396
+  ],
+  [
+   "==",
+   43045
+  ],
+  [
+   "h ",
+   40733
+  ],
+  [
+   "a ",
+   37712
+  ],
+  [
+   "o ",
+   34691
+  ],
+  [
+   "t;",
+   30286
+  ]
+ ]
+}
