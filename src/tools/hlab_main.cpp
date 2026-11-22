@@ -7,6 +7,7 @@
 //   hlab bench <pipeline-spec|none> <codec|none> <in>
 //        full round trip in memory, verified byte-for-byte; prints one JSON object
 //   hlab stats <in>                              dataset statistics (entropies, case/punct counts)
+//   hlab costmap <bits> <flags> <in> <out.f32>   per-byte model cost (float32 bits) under hcm
 //   hlab version
 // SPDX-License-Identifier: MIT
 #include <array>
@@ -164,9 +165,10 @@ void usage() {
     std::fprintf(stderr,
                  "%s\nusage:\n  hlab encode <spec> <in> <out>\n  hlab decode <in> <out>\n  hlab compress <codec> <in> <out>\n"
                  "  hlab decompress <in> <out>\n  hlab bench <spec|none> <codec|none> <in>\n  hlab stats <in>\n"
+                 "  hlab costmap <bits> <flags> <in> <out.f32>\n"
                  "transform stages: case:{char,dbl,word,span,pred[:k]}  punct:{pair,exc,side}:<chars>\n"
                  "                  sent:{fold,x}:<terminators>  dict:{freq,alpha}:<N>  space:nl:<m>\n"
-                 "codecs: store huff0 ac0 ac1 ac2 cm[:bits]\n",
+                 "codecs: store huff0 ac0 ac1 ac2 cm[:bits[:flags]]  (flags: 1 fold, 2 sparse, 4 text, 8 mix2)\n",
                  kVersion);
 }
 
@@ -201,6 +203,17 @@ int main(int argc, char** argv) {
         }
         if (cmd == "bench" && argc == 5) return cmd_bench(argv[2], argv[3], argv[4]);
         if (cmd == "stats" && argc == 3) return cmd_stats(argv[2]);
+        if (cmd == "costmap" && argc == 6) {
+            const Bytes in = read_file(argv[4]);
+            const auto cost = cm_costmap(in, std::stoi(argv[2]), std::stoi(argv[3]));
+            Bytes out(cost.size() * sizeof(float));
+            if (!cost.empty()) std::memcpy(out.data(), cost.data(), out.size());
+            write_file(argv[5], out);
+            double total = 0;
+            for (float c : cost) total += c;
+            std::printf("{\"bytes\":%zu,\"model_bits\":%.0f,\"model_bytes\":%.0f}\n", in.size(), total, total / 8);
+            return 0;
+        }
     } catch (const FormatError& e) {
         std::fprintf(stderr, "format error: %s\n", e.what());
         return 2;

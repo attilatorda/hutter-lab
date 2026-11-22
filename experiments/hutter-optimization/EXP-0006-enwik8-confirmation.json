@@ -1,0 +1,10 @@
+{
+  "experiment_id": "EXP-0006",
+  "name": "enwik8-confirmation",
+  "track": "M9-hybrids",
+  "hypothesis": "On 10x more data: (a) case:word alone hurts hcm more than on enwik7 (D2 trend); (b) the case->dict synergy persists; (c) larger dictionaries pay off better because the header is amortised; (d) the best enwik7 pipeline (case:word+space:nl:8+dict:alpha) stays best for hcm.",
+  "datasets": ["enwik8"],
+  "transforms": ["none", "case:word", "space:nl:8", "dict:alpha:4096", "case:word+dict:alpha:4096",
+                 "case:word+space:nl:8+dict:alpha:4096", "case:word+space:nl:8+dict:alpha:12000"],
+  "codecs": ["cm:24:15", "xz", "gzip", "ac2"]
+}

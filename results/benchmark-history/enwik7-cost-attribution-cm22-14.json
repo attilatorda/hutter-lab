@@ -1,0 +1,134 @@
+{
+ "file": "enwik7",
+ "total_bytes": 2203232.6616871613,
+ "rows": [
+  {
+   "category": "prose_letters",
+   "bytes": 5571638,
+   "compressed_bytes": 1406521,
+   "bits_per_byte": 2.02,
+   "share_of_input": 0.5572,
+   "share_of_output": 0.6384
+  },
+  {
+   "category": "internal_link_markup",
+   "bytes": 648553,
+   "compressed_bytes": 126270,
+   "bits_per_byte": 1.558,
+   "share_of_input": 0.0649,
+   "share_of_output": 0.0573
+  },
+  {
+   "category": "other_punct",
+   "bytes": 259456,
+   "compressed_bytes": 119997,
+   "bits_per_byte": 3.7,
+   "share_of_input": 0.0259,
+   "share_of_output": 0.0545
+  },
+  {
+   "category": "external_link",
+   "bytes": 361755,
+   "compressed_bytes": 98105,
+   "bits_per_byte": 2.17,
+   "share_of_input": 0.0362,
+   "share_of_output": 0.0445
+  },
+  {
+   "category": "space",
+   "bytes": 1129340,
+   "compressed_bytes": 92598,
+   "bits_per_byte": 0.656,
+   "share_of_input": 0.1129,
+   "share_of_output": 0.042
+  },
+  {
+   "category": "category_or_interwiki",
+   "bytes": 389192,
+   "compressed_bytes": 72226,
+   "bits_per_byte": 1.485,
+   "share_of_input": 0.0389,
+   "share_of_output": 0.0328
+  },
+  {
+   "category": "digits",
+   "bytes": 140254,
+   "compressed_bytes": 56489,
+   "bits_per_byte": 3.222,
+   "share_of_input": 0.014,
+   "share_of_output": 0.0256
+  },
+  {
+   "category": "template",
+   "bytes": 271982,
+   "compressed_bytes": 55576,
+   "bits_per_byte": 1.635,
+   "share_of_input": 0.0272,
+   "share_of_output": 0.0252
+  },
+  {
+   "category": "table",
+   "bytes": 294103,
+   "compressed_bytes": 49566,
+   "bits_per_byte": 1.348,
+   "share_of_input": 0.0294,
+   "share_of_output": 0.0225
+  },
+  {
+   "category": "xml_metadata",
+   "bytes": 497480,
+   "compressed_bytes": 39707,
+   "bits_per_byte": 0.639,
+   "share_of_input": 0.0497,
+   "share_of_output": 0.018
+  },
+  {
+   "category": "heading_line",
+   "bytes": 114995,
+   "compressed_bytes": 22528,
+   "bits_per_byte": 1.567,
+   "share_of_input": 0.0115,
+   "share_of_output": 0.0102
+  },
+  {
+   "category": "bold_italic_quotes",
+   "bytes": 70414,
+   "compressed_bytes": 19758,
+   "bits_per_byte": 2.245,
+   "share_of_input": 0.007,
+   "share_of_output": 0.009
+  },
+  {
+   "category": "newline",
+   "bytes": 85035,
+   "compressed_bytes": 17252,
+   "bits_per_byte": 1.623,
+   "share_of_input": 0.0085,
+   "share_of_output": 0.0078
+  },
+  {
+   "category": "entity",
+   "bytes": 93129,
+   "compressed_bytes": 14183,
+   "bits_per_byte": 1.218,
+   "share_of_input": 0.0093,
+   "share_of_output": 0.0064
+  },
+  {
+   "category": "non_ascii_utf8",
+   "bytes": 14874,
+   "compressed_bytes": 7809,
+   "bits_per_byte": 4.2,
+   "share_of_input": 0.0015,
+   "share_of_output": 0.0035
+  },
+  {
+   "category": "escaped_html_tag",
+   "bytes": 57800,
+   "compressed_bytes": 4648,
+   "bits_per_byte": 0.643,
+   "share_of_input": 0.0058,
+   "share_of_output": 0.0021
+  }
+ ]
+}

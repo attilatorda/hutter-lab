@@ -18,6 +18,7 @@
 // Payload: <hbits u8> <flags u8> <arithmetic-coded bits>
 // SPDX-License-Identifier: MIT
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 
 #include "compressors/codec.hpp"
@@ -281,6 +282,23 @@ Bytes cm_compress(const Bytes& in, int hbits, int flags) {
         }
     enc.flush();
     return out;
+}
+
+std::vector<float> cm_costmap(const Bytes& in, int hbits, int flags) {
+    if (flags < 0 || flags > kAllFlags) throw std::invalid_argument("cm: unknown feature flags");
+    Predictor pred(hbits, flags, in.size());
+    std::vector<float> cost(in.size());
+    for (size_t k = 0; k < in.size(); ++k) {
+        double bits = 0;
+        for (int i = 7; i >= 0; --i) {
+            const int bit = (in[k] >> i) & 1;
+            const double p1 = clamp_p16(pred.p()) / 65536.0;
+            bits -= std::log2(bit ? p1 : 1.0 - p1);
+            pred.update(bit);
+        }
+        cost[k] = float(bits);
+    }
+    return cost;
 }
 
 Bytes cm_decompress(Reader& r, size_t n) {

@@ -17,7 +17,7 @@ const std::vector<std::string> kStages = {
     "case:char", "case:dbl", "case:word", "case:span", "case:pred:1", "case:pred:2", "case:pred:3",
     "punct:pair:,", "punct:pair:,.;:?!", "punct:exc:,", "punct:exc:,;", "punct:side:,", "punct:side:,.",
     "sent:fold:.", "sent:fold:.?!", "sent:x:.", "sent:x:.?!", "dict:freq:300", "dict:alpha:600",
-    "space:nl:8", "space:nl:1",
+    "space:nl:8", "space:nl:1", "dict:rev:700",
 };
 
 Bytes B(const std::string& s) { return Bytes(s.begin(), s.end()); }

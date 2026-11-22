@@ -9,6 +9,7 @@
 // Ordering (which affects how byte-context models see the codes):
 //   freq  : codes in decreasing order of saving (frequent words share the first prefixes)
 //   alpha : selected words sorted alphabetically (words sharing initial letters share a prefix)
+//   rev   : sorted by reversed spelling (words sharing a suffix, e.g. -tion, -ing, share a prefix)
 //
 // Header: <0x04> <version=1> <mode> <varint N> <TokenSet with ceil(N/256) tokens>
 //         <N words, each followed by '\n'>  payload
@@ -25,8 +26,8 @@ namespace hlab {
 namespace {
 
 constexpr uint8_t kDictVersion = 1;
-enum DictMode : uint8_t { kFreq = 0, kAlpha = 1 };
-const char* kDictNames[] = {"freq", "alpha"};
+enum DictMode : uint8_t { kFreq = 0, kAlpha = 1, kRev = 2 };
+const char* kDictNames[] = {"freq", "alpha", "rev"};
 constexpr size_t kMaxWords = 255 * 256;
 
 class DictTransform final : public Transform {
@@ -68,6 +69,10 @@ public:
         std::vector<std::string_view> words;
         for (const auto& c : cands) words.push_back(c.w);
         if (mode_ == kAlpha) std::sort(words.begin(), words.end());
+        if (mode_ == kRev)
+            std::sort(words.begin(), words.end(), [](std::string_view a, std::string_view b) {
+                return std::lexicographical_compare(a.rbegin(), a.rend(), b.rbegin(), b.rend());
+            });
 
         const size_t nw = words.size();
         const int nprefix = int((nw + 255) / 256);
@@ -116,7 +121,7 @@ private:
 
 std::unique_ptr<Transform> make_dict(const std::string& mode, const std::string& arg) {
     const size_t n = arg.empty() ? 4096 : size_t(std::stoul(arg));
-    for (uint8_t m = 0; m < 2; ++m)
+    for (uint8_t m = 0; m < 3; ++m)
         if (mode == kDictNames[m] || (mode.empty() && m == kFreq)) return std::make_unique<DictTransform>(m, n);
     throw std::invalid_argument("unknown dict mode: " + mode);
 }
@@ -124,7 +129,7 @@ std::unique_ptr<Transform> make_dict(const std::string& mode, const std::string&
 Bytes dict_decode(Reader& r) {
     if (r.u8() != kDictVersion) throw FormatError("unsupported dict transform version");
     const uint8_t mode = r.u8();
-    if (mode > kAlpha) throw FormatError("unknown dict mode");
+    if (mode > kRev) throw FormatError("unknown dict mode");
     const uint64_t nw = r.varint();
     if (nw > kMaxWords || nw > r.remaining()) throw FormatError("bad dictionary size");
     const int nprefix = int((nw + 255) / 256);

@@ -1,0 +1,10 @@
+{
+  "experiment_id": "EXP-0007",
+  "name": "dictionary-order-prefix-vs-suffix",
+  "track": "B-tokenization-dictionaries",
+  "hypothesis": "Grouping dictionary codes by suffix (reversed-spelling order, dict:rev) helps CM less than grouping by prefix (alphabetical), because the code's prefix byte then predicts word endings rather than the initial letters that dominate word-start predictions. Also: smaller dictionaries combine best with case folding for hcm.",
+  "datasets": ["enwik7"],
+  "transforms": ["none", "dict:alpha:4096", "dict:rev:4096", "case:word+dict:alpha:1024", "case:word+dict:alpha:2048",
+                 "case:word+dict:rev:4096", "case:word+space:nl:8+dict:alpha:2048"],
+  "codecs": ["cm:22:15", "cm:22", "xz"]
+}

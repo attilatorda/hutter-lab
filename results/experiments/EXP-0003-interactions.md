@@ -1,0 +1,46 @@
+Interaction = d(A+B) - (dA + dB), in bytes; negative = synergy (pair better than the sum of its parts).
+
+| dataset | codec | A | B | dA | dB | d(A+B) | interaction |
+|---|---|---|---|---:|---:|---:|---:|
+| enwik7 | cm:22:14 | `case:word` | `dict:alpha:4096` | +3,525 | -15,370 | -28,077 | -16,232 |
+| enwik7 | cm:22:14 | `dict:alpha:4096` | `case:word` | -15,370 | +3,525 | -9,032 | +2,813 |
+| enwik7 | cm:22:14 | `case:word` | `space:nl:8` | +3,525 | -2,537 | +747 | -241 |
+| enwik7 | cm:22:14 | `space:nl:8` | `dict:alpha:4096` | -2,537 | -15,370 | -19,847 | -1,940 |
+| enwik7 | cm:22:14 | `case:word` | `punct:pair:,.;:?!` | +3,525 | +3,737 | +6,981 | -281 |
+| enwik7 | cm:22:14 | `sent:x:.` | `case:word` | +2,179 | +3,525 | +5,679 | -25 |
+| enwik7 | cm:22:14 | `punct:pair:,.;:?!` | `dict:alpha:4096` | +3,737 | -15,370 | -13,072 | -1,439 |
+| enwik7 | cm:22 | `case:word` | `dict:alpha:4096` | +4,296 | -10,654 | -21,349 | -14,991 |
+| enwik7 | cm:22 | `dict:alpha:4096` | `case:word` | -10,654 | +4,296 | -6,634 | -276 |
+| enwik7 | cm:22 | `case:word` | `space:nl:8` | +4,296 | -2,972 | +1,211 | -113 |
+| enwik7 | cm:22 | `space:nl:8` | `dict:alpha:4096` | -2,972 | -10,654 | -15,909 | -2,283 |
+| enwik7 | cm:22 | `case:word` | `punct:pair:,.;:?!` | +4,296 | +3,374 | +7,545 | -125 |
+| enwik7 | cm:22 | `sent:x:.` | `case:word` | +3,215 | +4,296 | +7,704 | +193 |
+| enwik7 | cm:22 | `punct:pair:,.;:?!` | `dict:alpha:4096` | +3,374 | -10,654 | -6,000 | +1,280 |
+| enwik7 | xz | `case:word` | `dict:alpha:4096` | -16,468 | -89,800 | -112,816 | -6,548 |
+| enwik7 | xz | `dict:alpha:4096` | `case:word` | -89,800 | -16,468 | -94,120 | +12,148 |
+| enwik7 | xz | `case:word` | `space:nl:8` | -16,468 | -1,684 | -18,444 | -292 |
+| enwik7 | xz | `space:nl:8` | `dict:alpha:4096` | -1,684 | -89,800 | -92,772 | -1,288 |
+| enwik7 | xz | `case:word` | `punct:pair:,.;:?!` | -16,468 | +1,664 | -14,056 | +748 |
+| enwik7 | xz | `sent:x:.` | `case:word` | -892 | -16,468 | -16,428 | +932 |
+| enwik7 | xz | `punct:pair:,.;:?!` | `dict:alpha:4096` | +1,664 | -89,800 | -86,724 | +1,412 |
+| enwik7 | gzip | `case:word` | `dict:alpha:4096` | -27,762 | -255,163 | -286,605 | -3,680 |
+| enwik7 | gzip | `dict:alpha:4096` | `case:word` | -255,163 | -27,762 | -254,156 | +28,769 |
+| enwik7 | gzip | `case:word` | `space:nl:8` | -27,762 | -3,676 | -31,412 | +26 |
+| enwik7 | gzip | `space:nl:8` | `dict:alpha:4096` | -3,676 | -255,163 | -261,817 | -2,978 |
+| enwik7 | gzip | `case:word` | `punct:pair:,.;:?!` | -27,762 | -8,765 | -35,582 | +945 |
+| enwik7 | gzip | `sent:x:.` | `case:word` | -6,459 | -27,762 | -33,627 | +594 |
+| enwik7 | gzip | `punct:pair:,.;:?!` | `dict:alpha:4096` | -8,765 | -255,163 | -266,108 | -2,180 |
+| enwik7 | ac2 | `case:word` | `dict:alpha:4096` | +49,160 | -738,034 | -767,666 | -78,792 |
+| enwik7 | ac2 | `dict:alpha:4096` | `case:word` | -738,034 | +49,160 | -693,459 | -4,585 |
+| enwik7 | ac2 | `case:word` | `space:nl:8` | +49,160 | -12,462 | +36,731 | +33 |
+| enwik7 | ac2 | `space:nl:8` | `dict:alpha:4096` | -12,462 | -738,034 | -752,999 | -2,503 |
+| enwik7 | ac2 | `case:word` | `punct:pair:,.;:?!` | +49,160 | -10,382 | +38,496 | -282 |
+| enwik7 | ac2 | `sent:x:.` | `case:word` | -3,785 | +49,160 | +43,021 | -2,354 |
+| enwik7 | ac2 | `punct:pair:,.;:?!` | `dict:alpha:4096` | -10,382 | -738,034 | -749,985 | -1,569 |
+| enwik7 | huff0 | `case:word` | `dict:alpha:4096` | +32,276 | -935,361 | -884,475 | +18,610 |
+| enwik7 | huff0 | `dict:alpha:4096` | `case:word` | -935,361 | +32,276 | -879,056 | +24,029 |
+| enwik7 | huff0 | `case:word` | `space:nl:8` | +32,276 | -22,725 | +11,512 | +1,961 |
+| enwik7 | huff0 | `space:nl:8` | `dict:alpha:4096` | -22,725 | -935,361 | -959,972 | -1,886 |
+| enwik7 | huff0 | `case:word` | `punct:pair:,.;:?!` | +32,276 | -29,650 | +1,072 | -1,554 |
+| enwik7 | huff0 | `sent:x:.` | `case:word` | -16,054 | +32,276 | +13,882 | -2,340 |
+| enwik7 | huff0 | `punct:pair:,.;:?!` | `dict:alpha:4096` | -29,650 | -935,361 | -967,243 | -2,232 |

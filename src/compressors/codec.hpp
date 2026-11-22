@@ -27,6 +27,8 @@ std::vector<std::string> codec_names();
 // Raw codec entry points (payload only).
 Bytes cm_compress(const Bytes& in, int hbits, int flags);
 Bytes cm_decompress(Reader& r, size_t n);
+// Exact model cost in bits of every input byte under hcm (no coding; for attribution analyses).
+std::vector<float> cm_costmap(const Bytes& in, int hbits, int flags);
 Bytes order_ac_compress(const Bytes& in, int order);
 Bytes order_ac_decompress(Reader& r, size_t n, int order);
 

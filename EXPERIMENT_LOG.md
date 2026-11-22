@@ -45,4 +45,61 @@ Times are wall-clock and noisy (other runs sometimes shared the CPU); sizes are 
 ---
 
 ## EXP-0002 — Individual reversible transforms (M3/M4)
-*Running; results to be filled in.*
+* **Hypothesis.** Each transform reduces coded size for weak coders (order-0, order-2); for strong
+  context models gains are smaller or negative because the model already predicts the removed
+  redundancy while markers displace useful context.
+* **Setup.** `experiments/transformations/EXP-0002-individual-transforms.json`: 20 pipelines ×
+  7 coders × {enwik7, alice29, lcet10} = 420 runs, all round-trip verified. Full tables and charts:
+  `results/experiments/EXP-0002.md`, `results/charts/EXP-0002-*.png`.
+* **Results, enwik7 (Δ vs. untransformed, same coder; negative = better):**
+
+| transform | transformed size | huff0 | ac0 | ac2 | hcm | gzip | bzip2 | xz |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| case:char | +3.78% | +0.67 | +0.70 | +1.54 | +0.29 | −0.59 | −0.03 | −0.51 |
+| case:dbl | +3.59% | +0.48 | +0.53 | +1.42 | +0.26 | −0.76 | −0.08 | −0.60 |
+| case:word | +3.44% | +0.50 | +0.56 | +1.29 | +0.19 | −0.75 | −0.14 | −0.61 |
+| case:span | +3.56% | +0.77 | +0.82 | +1.44 | +0.31 | −0.56 | 0.00 | −0.46 |
+| case:pred:1 | +2.86% | +0.33 | +0.36 | +1.38 | +0.37 | −0.61 | −0.10 | −0.33 |
+| case:pred:2 | +2.35% | −0.21 | −0.23 | +1.27 | +0.45 | −0.78 | −0.03 | −0.38 |
+| case:pred:3 | +2.16% | −0.53 | −0.50 | +1.40 | +0.61 | −0.72 | +0.26 | −0.28 |
+| punct:pair:, | −0.78% | −0.41 | −0.39 | −0.06 | +0.18 | −0.19 | +0.16 | +0.05 |
+| punct:exc:, | −0.74% | −0.36 | −0.36 | −0.07 | +0.09 | −0.17 | +0.13 | +0.07 |
+| punct:side:, | −0.68% | −0.18 | −0.40 | −0.04 | +0.16 | −0.13 | +0.16 | +0.11 |
+| punct:pair:,.;:?! | −1.38% | −0.46 | −0.47 | −0.27 | +0.15 | −0.24 | +0.11 | +0.06 |
+| sent:fold:. | −0.26% | −0.20 | −0.22 | +0.03 | +0.12 | −0.12 | +0.08 | 0.00 |
+| sent:x:. | −0.41% | −0.25 | −0.25 | −0.10 | +0.14 | −0.18 | +0.08 | −0.03 |
+| space:nl:8 | −0.99% | −0.35 | −0.31 | −0.33 | **−0.13** | −0.10 | −0.28 | −0.06 |
+| dict:freq:4096 | −26.81% | −16.70 | −16.52 | −18.78 | +0.22 | −7.10 | −3.22 | −3.18 |
+| dict:alpha:4096 | −26.81% | −14.58 | −14.38 | −19.34 | **−0.46** | −6.92 | −3.72 | −3.30 |
+
+  (all values in %; hcm = `cm:22`; enwik7 baselines in EXP-0001.)
+* **Conclusions.**
+  1. **Capitalisation markers help LZ coders and hurt every context-model coder on enwik7.**
+     gzip/xz gain 0.3–0.8% (more identical strings → longer matches); ac2 loses 1.3–1.5% (a marker
+     displaces one of only two context bytes); hcm loses 0.2–0.6%.
+  2. **The best marker grammar for strong models is `case:word`** (dedicated all-caps token);
+     the user's double-marker idea `case:dbl` is a close second (+0.26% vs +0.19% for hcm, and
+     slightly *better* for gzip/xz). Per-letter (`char`) and span modes are worse.
+  3. **Learned implicit capitalisation (`case:pred:k`) is the best case transform for order-0 coders**
+     (−0.53% huff0 at k=3, where explicit markers *cost* +0.5%), but the *worst* for hcm. The more
+     contexts are made implicit, the more hcm loses. Hypothesis: the visible capital carries
+     word-class information (proper noun vs. common word) that helps predict the following letters;
+     implicit encoding hides it from the model's contexts. (Untested.)
+  4. **Data size matters:** for hcm, case:word is −0.35% on alice29 (152 KB), +0.10% on lcet10
+     (427 KB), +0.19% on enwik7 (10 MB). Merging statistics pays when data is scarce; a large-data
+     model learns both forms anyway and only pays the marker cost.
+  5. **Punctuation and sentence folding help only coders that cannot spend fractional bits**
+     (huff0/ac0: −0.2 to −0.5%) and hurt hcm by 0.1–0.2%. Among exception mechanisms, the implicit
+     one (`pair`) is best for weak coders; `exc` is least bad for hcm (keeps the comma byte value);
+     the **side stream is worst** for all context coders (+0.45% hcm on lcet10, +1.65% bzip2 on alice29).
+  6. **Newline+indentation folding (`space:nl`) is the only "formatting" transform that helps every
+     coder**, including hcm (−0.13%): it removes long, fully predictable runs rather than a
+     single near-certain byte.
+  7. **Dictionary code ordering decides whether a dictionary helps CM.** Same 4096 words, same
+     transformed size (7,319,168 bytes): frequency-ordered codes +0.22%, alphabetically ordered
+     codes −0.46% for hcm. With alphabetical order, the prefix byte encodes the initial letters, so
+     code bytes remain meaningful contexts. On small files the dictionary header dominates
+     (+6–8% for hcm on alice29/lcet10).
+* **Follow-ups.** EXP-0003 (interactions), EXP-0005 (dictionary size/order), enwik8 confirmation,
+  a CM context that exposes "capitalised word" state to test conclusion 3, semantically/
+  morphologically ordered dictionaries (paq8hp-style) vs alphabetical.
