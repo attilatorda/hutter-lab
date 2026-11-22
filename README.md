@@ -7,8 +7,8 @@ The project treats every algorithm as a hypothesis and every benchmark as eviden
 implemented as small reversible components, tested for exact round trips, measured against several
 coders on several datasets, and documented whether they win or lose.
 
-> **Status (2026-11-22, end of session 1):** research infrastructure, 7 experiments (~1,000
-> verified runs), a context-mixing compressor (`hcm`). Large Text Compression Benchmark entry
+> **Status (2026-11-22, end of session 1):** research infrastructure, 7 experiments (853
+> registered runs plus ~30 tuning runs, all verified), a context-mixing compressor (`hcm`). Large Text Compression Benchmark entry
 > prepared: **enwik9 159,622,558 bytes, enwik8 19,135,536 bytes** (`hlab pack
 > "case:word+space:nl:8+dict:alpha:12000" cm:26:31`; decompressor source zip 37,803 bytes) —
 > see [CURRENT_BEST.md](CURRENT_BEST.md). **No Hutter Prize
@@ -26,6 +26,7 @@ coders on several datasets, and documented whether they win or lose.
 
 | file | what |
 |---|---|
+| **[REPORT.md](REPORT.md)** | **complete report: every approach, experiment and result in one place** |
 | [CURRENT_BEST.md](CURRENT_BEST.md) | best measured configurations + exact reproduction commands |
 | [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) | every experiment: hypothesis, setup, results, conclusion |
 | [DISCOVERIES.md](DISCOVERIES.md) | findings that held up under measurement |
