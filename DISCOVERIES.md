@@ -32,8 +32,9 @@ exceptions for every context coder (e.g. lcet10 hcm +0.45% vs +0.18% for `exc`; 
 Identical 4096-word dictionary, identical transformed size: frequency-ordered codes +0.22%,
 alphabetically ordered codes −0.46% under hcm on enwik7. The prefix token becomes an informative
 context ("word starts with c–d") only when codes are ordered by spelling. Consistent with paq8hp's
-use of a similarity-ordered dictionary (prior art). Preliminary (enwik6): suffix-ordered codes are
-worse than prefix-ordered.
+use of a similarity-ordered dictionary (prior art). EXP-0007: suffix-ordered codes (`dict:rev`) gain
+only −0.37% vs −0.79% for prefix-ordered under hcm(15) — the first letters are what the code byte
+should carry.
 
 ## D7. Whitespace-run folding is the one formatting transform that helps every coder (EXP-0002)
 `space:nl:8` (newline + XML indentation → one token): −0.06…−0.35% for all seven coders on enwik7.
@@ -54,3 +55,23 @@ Best: flags 14 = 231,215 bytes (−3.84%). Being confirmed on more data in EXP-0
 ## D10. Adaptive order-0 coding beats the static order-0 entropy bound (EXP-0001)
 enwik7: ac0 6,270,190 bytes < H0 bound 6,374,151 bytes < huff0 6,413,242 bytes. "Entropy" is a
 property of a model; adaptivity exploits non-stationarity a static histogram cannot see.
+
+## D11. Transforms that are harmful alone can be essential in combination (EXP-0003, EXP-0006)
+`case:word` hurts hcm alone (+0.16% enwik7, +0.30% enwik8) but placed *before* a word dictionary it
+adds a large extra gain: interaction −16,232 B (enwik7) and −133,230 B (enwik8) beyond the sum of the
+individual effects. Folding case merges "The"/"the" into one dictionary entry. Reversed order
+(dict → case) loses the synergy. Pipeline *order* is a first-class design variable.
+
+## D12. The useful dictionary size grows with data size (EXP-0005, EXP-0006)
+For hcm: best N ≈ 1–4K words on enwik7 (10 MB) but 12K > 4K on enwik8 (100 MB); dictionary gain
+−0.70% (enwik7, 4K) → −1.97% (enwik8, 4K); on ≤ 1 MB files dictionaries lose (header cost).
+For enwik9 a still larger dictionary — embedded in the decompressor, counted once — is indicated
+(consistent with what record holders do).
+
+## D13. All enwik7 conclusions held on enwik8, with larger magnitudes (EXP-0006)
+Best enwik8 pipeline for every coder: `case:word+space:nl:8+dict:alpha:12000`
+(hcm cm:24:15 19,981,964 B = −2.97%; xz −5.27%; gzip −11.53%; ac2 −25.91%).
+
+## D14. A cheap bit-history feature recovers part of PAQ's state-machine advantage (enwik6)
+Storing the last ≤ 9 bits per context slot and mapping them through a per-model adaptive table
+(hcm flag 16) gains −1.27% alone and −0.82% on top of all other features (229,351 B on enwik6).

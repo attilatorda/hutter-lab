@@ -103,3 +103,133 @@ Times are wall-clock and noisy (other runs sometimes shared the CPU); sizes are 
 * **Follow-ups.** EXP-0003 (interactions), EXP-0005 (dictionary size/order), enwik8 confirmation,
   a CM context that exposes "capitalised word" state to test conclusion 3, semantically/
   morphologically ordered dictionaries (paq8hp-style) vs alphabetical.
+
+---
+
+## EXP-0003 — Pairwise and higher-order combinations (M8)
+* **Hypotheses.** (1) case folding before a dictionary raises dictionary coverage → positive
+  interaction; (2) punctuation/sentence folding stays harmful for CM in any combination;
+  (3) `space:nl` is roughly additive.
+* **Setup.** `experiments/combinations/EXP-0003-combinations.json`: 15 pipelines × 6 coders ×
+  {enwik7, lcet10} (180 runs, all verified). Tables: `results/experiments/EXP-0003.md`;
+  interactions: `results/experiments/EXP-0003-interactions.md`.
+* **Results, enwik7, strongest model `cm:22:14` (baseline 2,203,250):**
+
+| pipeline | bytes | Δ |
+|---|---:|---:|
+| case:word | 2,206,775 | +0.16% |
+| dict:alpha:4096 | 2,187,880 | −0.70% |
+| space:nl:8 | 2,200,713 | −0.12% |
+| case:word → dict:alpha:4096 | 2,175,173 | −1.27% |
+| dict:alpha:4096 → case:word | 2,194,218 | −0.41% |
+| space:nl:8 + dict:alpha:4096 | 2,183,403 | −0.90% |
+| **case:word + space:nl:8 + dict:alpha:4096** | **2,170,251** | **−1.50%** |
+| sent:x + case:word + punct:pair + space:nl + dict:alpha | 2,175,945 | −1.24% |
+
+  Interaction Δ(A+B) − (ΔA + ΔB) for case:word → dict:alpha:4096: hcm(14) **−16,232 B**,
+  hcm(0) −14,991, ac2 −78,792, xz −6,548, gzip −3,680, huff0 +18,610. Reversed order
+  (dict → case): hcm(14) +2,813, xz +12,148, gzip +28,769.
+* **Conclusions.**
+  1. Hypothesis (1) confirmed: **capitalisation markers, harmful alone, become valuable before a
+     dictionary** (merged "The"/"the" entries). Strong positive interaction for every adaptive coder.
+  2. **Stage order matters**: dict → case loses most of the benefit (and is antagonistic for LZ).
+  3. Hypothesis (2) confirmed: adding sentence/punctuation folding to the best pipeline costs
+     +0.26% for hcm. For gzip the full 5-stage pipeline is best (−8.37%).
+  4. Hypothesis (3) roughly confirmed (mild synergy with dict: −1,940 B).
+  5. On lcet10 (427 KB) all dictionary pipelines lose for CM (header cost), consistent with F5.
+
+## EXP-0004 — hcm feature ablation (Track C)
+* **Hypothesis.** TEXT and MIX2 each gain ~1.5–2%; SPARSE helps only with MIX2; FOLD does not help.
+* **Setup.** `experiments/context-models/EXP-0004-hcm-ablation.json`: flags {0,1,2,4,8,12,14,15}
+  × {enwik7, json, lcet10, alice29, cp.html, fields.c}.
+* **Results (Δ vs flags 0):**
+
+| dataset | FOLD 1 | SPARSE 2 | TEXT 4 | MIX2 8 | 12 | 14 | 15 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| enwik7 | +0.09% | +0.10% | −1.46% | −1.99% | −3.74% | −3.86% | **−3.97%** |
+| json | +0.24% | +0.01% | −0.84% | −1.87% | −3.00% | **−3.32%** | −3.31% |
+| lcet10 | +0.39% | +0.33% | +0.45% | **−1.45%** | −1.28% | −1.25% | −1.15% |
+| alice29 | +0.42% | +0.43% | +0.60% | **−1.60%** | −1.38% | −1.29% | −1.18% |
+| cp.html | +0.40% | +0.32% | −0.77% | −1.60% | −2.71% | **−2.77%** | −2.57% |
+| fields.c | +0.96% | +0.36% | +0.76% | −2.13% | −2.17% | **−2.21%** | −1.41% |
+
+* **Conclusions.** MIX2 is a universal gain (−1.5…−2%). TEXT (wiki-state contexts) helps structured
+  data (enwik, JSON, HTML) and hurts plain prose — legitimate specialisation for the Hutter target.
+  SPARSE and FOLD only help in combination and only on large wiki data. Best for enwik: flags 15
+  (2,200,647 B on enwik7, −3.97%).
+
+## EXP-0005 — Dictionary size and ordering sweep (Track B)
+* **Hypothesis.** Alpha > freq for CM; gain grows with N until code bytes stop carrying letter
+  information; weak coders always prefer larger N.
+* **Setup.** `experiments/dictionary-models/EXP-0005-dictionary-sweep.json`, enwik7.
+* **Results (Δ vs none):**
+
+| pipeline | transformed | hcm(0) | hcm(14) | ac2 | xz |
+|---|---:|---:|---:|---:|---:|
+| dict:alpha:1024 | −17.2% | **−0.75%** | **−0.76%** | −12.68% | −2.04% |
+| dict:alpha:2048 | −21.9% | −0.62% | −0.69% | −16.00% | −2.67% |
+| dict:alpha:4096 | −26.8% | −0.46% | −0.70% | −19.34% | −3.30% |
+| dict:alpha:8192 | −31.3% | −0.02% | −0.58% | −22.38% | −3.69% |
+| dict:alpha:12000 | −33.3% | +0.27% | −0.54% | −23.67% | −3.72% |
+| dict:freq:1024 | −17.2% | −0.42% | −0.26% | −12.45% | −1.97% |
+| dict:freq:12000 | −33.3% | +1.46% | +1.08% | −22.81% | −3.55% |
+| case:word+dict:alpha:12000 | −31.6% | −0.38% | −1.17% | −24.25% | **−4.53%** |
+
+* **Conclusions.** The optimum dictionary size is coder-dependent: strong CM peaks at small N
+  (1–4K words), xz/ac2 keep improving to 12K. The ordering penalty grows with N (alpha vs freq at
+  12K: 1.6 points for hcm). A stronger model (flags 14) extracts more from larger dictionaries than
+  the base model (flags 0).
+
+## EXP-0006 — enwik8 confirmation (M9)
+* **Hypotheses.** On 10× more data: (a) `case:word` alone hurts hcm more than on enwik7;
+  (b) the case → dict synergy persists; (c) larger dictionaries pay off better; (d) the enwik7 best
+  pipeline stays best.
+* **Setup.** `experiments/hutter-optimization/EXP-0006-enwik8-confirmation.json`; enwik8
+  (100,000,000 bytes); hcm `cm:24:15` (2^24-entry tables, features FOLD+SPARSE+TEXT+MIX2), xz, gzip, ac2.
+  All 28 runs round-trip verified. hcm: ~6 min to compress and ~6 min to decompress per run
+  (5 runs in parallel), ~1.1 GB peak per process.
+* **Results (bytes; Δ vs none for the same coder):**
+
+| pipeline | hcm cm:24:15 | xz -9e | gzip -9 | ac2 |
+|---|---:|---:|---:|---:|
+| none | 20,593,821 | 24,831,648 | 36,445,241 | 37,917,850 |
+| case:word | 20,654,798 (+0.30%) | 24,707,036 (−0.50%) | 36,155,378 (−0.80%) | 38,438,351 (+1.37%) |
+| space:nl:8 | 20,571,014 (−0.11%) | 24,811,800 (−0.08%) | 36,409,336 (−0.10%) | 37,797,376 (−0.32%) |
+| dict:alpha:4096 | 20,187,991 (−1.97%) | 23,945,460 (−3.57%) | 33,777,694 (−7.32%) | 30,409,682 (−19.80%) |
+| case:word+dict:alpha:4096 | 20,115,738 (−2.32%) | 23,747,508 (−4.37%) | 33,420,768 (−8.30%) | 30,163,245 (−20.45%) |
+| case:word+space:nl:8+dict:alpha:4096 | 20,069,664 (−2.55%) | 23,719,396 (−4.48%) | 33,364,531 (−8.45%) | 30,021,868 (−20.83%) |
+| **case:word+space:nl:8+dict:alpha:12000** | **19,981,964 (−2.97%)** | **23,524,208 (−5.27%)** | **32,244,563 (−11.53%)** | **28,094,485 (−25.91%)** |
+
+* **Conclusions.**
+  1. (a) confirmed: `case:word` alone: hcm +0.30% on enwik8 vs +0.19% on enwik7 vs −0.35% on alice29.
+  2. (b) confirmed and amplified: interaction for case → dict:4096 under hcm = −133,230 bytes
+     (ΔA +60,977, ΔB −405,830, ΔAB −478,083).
+  3. (c) confirmed: dictionary gain for hcm grows from −0.70% (enwik7) to −1.97% (enwik8), and the
+     optimal size grows with data (12K > 4K on enwik8, reverse on enwik7).
+  4. (d) confirmed: case:word + space:nl:8 + dict:alpha is the best pipeline for every coder.
+  5. Context: lpaq1 (Mahoney 2007) is listed at 19,755,948 bytes for enwik8 on the LTCB page; hcm
+     plus transforms is within 1.1% of it. The Hutter frontier models are ~35–40% smaller still.
+
+## EXP-0007 — Dictionary code ordering: prefix vs suffix grouping (Track B)
+* **Hypothesis.** Suffix-grouped codes (`dict:rev`, sorted by reversed spelling) help CM less than
+  prefix-grouped codes (`dict:alpha`), because the code's prefix byte should carry the initial
+  letters that matter most for word-start prediction.
+* **Setup.** `experiments/dictionary-models/EXP-0007-dictionary-order.json`, enwik7, hcm `cm:22`,
+  `cm:22:15`, xz. 21 runs, all verified.
+* **Results (Δ vs none):**
+
+| pipeline | hcm(0) | hcm(15) | xz |
+|---|---:|---:|---:|
+| dict:alpha:4096 | −0.46% | **−0.79%** | −3.30% |
+| dict:rev:4096 | −0.09% | −0.37% | −3.18% |
+| case:word+dict:alpha:1024 | −0.97% | −1.05% | −2.79% |
+| case:word+dict:alpha:2048 | −0.92% | −1.20% | −3.49% |
+| case:word+dict:rev:4096 | −0.77% | −1.16% | **−4.15%** |
+| case:word+space:nl:8+dict:alpha:2048 | **−1.17%** | **−1.41%** (2,169,601 B) | −3.58% |
+
+* **Conclusions.** Confirmed: prefix grouping is about twice as effective as suffix grouping for CM
+  (−0.79% vs −0.37%). For xz ordering is irrelevant (it does not use code bytes as context).
+  Best enwik7 result so far: `case:word+space:nl:8+dict:alpha:2048` + `cm:22:15` = 2,169,601 bytes.
+* **Follow-ups.** Orderings that keep *both* the first letter and morphology (e.g. group by first
+  letter, then by stem); semantic clustering of words (paq8hp-style); embed the dictionary in the
+  decompressor for enwik9.

@@ -24,7 +24,7 @@ metadata than the redundancy it removes?*
   that compress long fully-determined runs, and model contexts that expose structural state (the
   TEXT feature of hcm gained 1.4% on enwik6 without changing the data at all).
 
-### Open questions
+### Open questions (as of session start; see "Answered questions")
 1. Why does `case:pred` hurt CM more than explicit markers? Test: give hcm a context feature
    "current word started with a capital" on raw text and see if it gains (would show capitals carry
    word-class information).
@@ -34,10 +34,32 @@ metadata than the redundancy it removes?*
 4. Is there any transform that helps a cmix-class model? Needs a cmix/paq8 build (blocked locally
    by permission policy — ask the user).
 
+### Milestone status (end of session 1)
+| milestone | status |
+|---|---|
+| M0 repo + environment | done |
+| M1 knowledge base | done (docs/fundamentals, PRIOR_ART, Hutter research) |
+| M2 baselines + benchmark framework | done (EXP-0001; external tools gzip/bzip2/xz/brotli; no paq/cmix locally — see F7) |
+| M3 reversible transform framework | done (5 stage families, token allocator, pipeline container) |
+| M4 original text ideas, individually | done (EXP-0002) |
+| M5 Huffman / arithmetic / range coding | done (Huffman, binary AC; rANS documented, not implemented — no size benefit) |
+| M6 dictionaries / tokenisation | started (EXP-0005, EXP-0007) |
+| M7 statistical modelling | started (hcm + ablations EXP-0004, HIST, CAPS) |
+| M8 pairwise combinations | done for the current transform set (EXP-0003, interaction analysis) |
+| M9 hybrids | first confirmation on enwik8 (EXP-0006) |
+| M10–M12 | not started |
+
+### Answered questions
+* Q2 answered (EXP-0006): yes — case folding alone hurts hcm more on enwik8 (+0.30%).
+* Q3 partly answered (EXP-0005/0007): gain peaks at small N on 10 MB, larger N on 100 MB;
+  alphabetical (prefix) ordering beats suffix and frequency ordering.
+* Q1: CAPS context gave nothing (F8); the "merging after proper nouns" explanation is untested.
+
 ### Prioritised queue (expected value / cost)
-1. EXP-0003/4/5 results → choose best pipeline for hcm.
-2. EXP-0006: enwik8 confirmation of none / best single transforms / best combo with `cm:24:14`.
-3. hcm upgrades with ablation: bit-history states + StateMaps; 2-layer mixer; word trigram /
+1. Confirm HIST on enwik7 and enwik8 (`cm:24:31` with the best pipeline) — expected ≈ −0.8%.
+2. Dictionary for enwik9 scale: larger N, embedded/static dictionary counted in the program size,
+   orderings that keep the first letter *and* group morphology/semantics.
+3. hcm upgrades with ablation: full bit-history state machines; 2-layer mixer; word trigram /
    word-position contexts; SSE on order-2. Each measured on enwik6 → enwik7.
 4. Number modelling (digits: 3.2 bpb) — numeric context (digit position within number, previous
    number) as a CM feature.

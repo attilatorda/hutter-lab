@@ -110,7 +110,7 @@ TEST(property_codec_roundtrip) {
     std::mt19937_64 rng(4242);
     std::vector<Bytes> inputs = edge_cases();
     for (int t = 0; t < 8; ++t) inputs.push_back(t % 2 ? texty(rng, rng() % 20000) : random_bytes(rng, rng() % 20000));
-    for (const char* codec : {"store", "huff0", "ac0", "ac1", "ac2", "cm:18", "cm:18:15", "cm:18:6"})
+    for (const char* codec : {"store", "huff0", "ac0", "ac1", "ac2", "cm:18", "cm:18:15", "cm:18:6", "cm:18:31", "cm:18:16"})
         for (const auto& x : inputs) {
             const Bytes c = codec_compress(codec, x);
             CHECK_MSG(codec_decompress(c) == x, std::string("codec ") + codec);

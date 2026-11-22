@@ -37,3 +37,13 @@ this trade-off for enwik9.
 Not a compression failure: compiling and running downloaded third-party source was blocked by the
 session's permission policy, so lpaq1/paq8/cmix numbers are not available locally. Published
 figures from Mahoney's LTCB are used for context instead.
+
+## F8. Explicit capitalisation-state context inside hcm (CAPS flag 32) (enwik6)
+* **Hypothesis:** `case:pred` hurts CM because visible capitals carry word-class information
+  (proper noun vs common word); exposing "current/previous word capitalisation state" as a context
+  should therefore help on raw text.
+* **Result:** no gain: flags 32 +10 B (240,458 vs 240,448); on top of flags 31 +222 B (229,573 vs
+  229,351). On case-transformed text it hurts (+412 B, +422 B).
+* **Conclusion:** hypothesis not supported; hcm already uses the raw capitals adequately. Next
+  candidate explanation: implicit capitalisation merges order-n contexts *after* proper nouns with
+  those after homographic common words ("Bill"/"bill"). Untested.

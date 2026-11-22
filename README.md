@@ -7,11 +7,18 @@ The project treats every algorithm as a hypothesis and every benchmark as eviden
 implemented as small reversible components, tested for exact round trips, measured against several
 coders on several datasets, and documented whether they win or lose.
 
-> **Status (2026-11-22):** research infrastructure, first transform/coder experiments and a
-> context-mixing baseline. **No Hutter Prize candidate exists.** The official record is
-> 100,424,672 bytes (fx2-cmix-T, 2026) and pending entries reach ~93.4 MB; see
-> [docs/hutter-prize/RULES_AND_RECORD.md](docs/hutter-prize/RULES_AND_RECORD.md) and
-> [docs/research/STRATEGY.md](docs/research/STRATEGY.md).
+> **Status (2026-11-22, end of session 1):** research infrastructure, 7 experiments (~1,000
+> verified runs), a context-mixing baseline (`hcm`). Best enwik8 result: **19,981,964 bytes**
+> (`case:word+space:nl:8+dict:alpha:12000` + `cm:24:15`; xz -9e: 24,831,648). **No Hutter Prize
+> candidate exists**: the official record is 100,424,672 bytes for *enwik9* (fx2-cmix-T, 2026) and
+> pending entries reach ~93.4 MB — see [docs/hutter-prize/RULES_AND_RECORD.md](docs/hutter-prize/RULES_AND_RECORD.md)
+> and [docs/research/STRATEGY.md](docs/research/STRATEGY.md).
+>
+> Headline findings so far ([DISCOVERIES.md](DISCOVERIES.md)): capitalisation markers and
+> punctuation folding help LZ/order-0 coders but *hurt* strong context models on their own; yet
+> case folding placed *before* a word dictionary produces a large synergy (−133 KB on enwik8);
+> dictionary code ordering (alphabetical vs frequency) decides whether a dictionary helps CM;
+> 64% of the compressed size of enwik is the cost of predicting letters of words.
 
 ## Where to read
 
@@ -55,6 +62,7 @@ Datasets live in `benchmarks/datasets/` and are never committed.
 ./build/hlab decode out.t back.txt
 
 # entropy coding back ends: store huff0 ac0 ac1 ac2 cm[:bits[:flags]]
+#   cm flags: 1 fold, 2 sparse, 4 text (wiki structure), 8 mix2, 16 hist (bit history), 32 caps
 ./build/hlab compress cm:22:14 in.txt out.hc
 ./build/hlab decompress out.hc back.txt
 
@@ -63,10 +71,14 @@ Datasets live in `benchmarks/datasets/` and are never committed.
 
 # dataset statistics (entropies, capitalisation and punctuation counts)
 ./build/hlab stats benchmarks/datasets/derived/enwik7
+
+# where do the bits go? per-byte model cost, then attribution by content category
+./build/hlab costmap 22 14 benchmarks/datasets/derived/enwik7 enwik7.cost
+python scripts/analysis/cost_attribution.py benchmarks/datasets/derived/enwik7 enwik7.cost
 ```
 
 Transform stages: `case:{char,dbl,word,span,pred[:k]}`, `punct:{pair,exc,side}:<chars>`,
-`sent:{fold,x}:<terminators>`, `dict:{freq,alpha}:<N>`, `space:nl:<m>`.
+`sent:{fold,x}:<terminators>`, `dict:{freq,alpha,rev}:<N>`, `space:nl:<m>`.
 
 ## Experiments
 
