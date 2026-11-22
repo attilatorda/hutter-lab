@@ -3,6 +3,7 @@
 
 #include <array>
 #include <chrono>
+#include <filesystem>
 #include <cstdio>
 #include <memory>
 
@@ -39,6 +40,9 @@ Bytes read_file(const std::string& path) {
     std::unique_ptr<FILE, int (*)(FILE*)> f(std::fopen(path.c_str(), "rb"), &std::fclose);
     if (!f) throw std::runtime_error("cannot open for reading: " + path);
     Bytes data;
+    std::error_code ec;
+    const auto size = std::filesystem::file_size(path, ec);
+    if (!ec) data.reserve(size_t(size));  // avoid repeated growth (enwik9 is 1 GB)
     std::array<uint8_t, 1 << 16> buf;
     size_t n;
     while ((n = std::fread(buf.data(), 1, buf.size(), f.get())) > 0) data.insert(data.end(), buf.data(), buf.data() + n);

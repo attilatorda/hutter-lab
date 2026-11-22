@@ -59,19 +59,14 @@ Bytes decode_stage(const Bytes& in) {
     throw FormatError("unknown stage id " + std::to_string(id));
 }
 
-Bytes pipeline_encode(const std::string& spec, const Bytes& in) {
+Bytes pipeline_encode(const std::string& spec, Bytes in) {
     const auto stages = split_pipeline(spec);
     if (stages.size() > 255) throw std::invalid_argument("too many stages");
-    Bytes cur = in;
+    Bytes cur = std::move(in);  // callers passing a temporary avoid a full copy (matters for enwik9)
     for (const auto& s : stages) cur = make_stage(s)->encode(cur);
-    Bytes out;
-    out.reserve(cur.size() + 4);
-    out.push_back(kPipeMagic0);
-    out.push_back(kPipeMagic1);
-    out.push_back(kPipeVersion);
-    out.push_back(uint8_t(stages.size()));
-    out.insert(out.end(), cur.begin(), cur.end());
-    return out;
+    const uint8_t header[4] = {kPipeMagic0, kPipeMagic1, kPipeVersion, uint8_t(stages.size())};
+    cur.insert(cur.begin(), header, header + 4);
+    return cur;
 }
 
 Bytes pipeline_decode(const Bytes& in) {

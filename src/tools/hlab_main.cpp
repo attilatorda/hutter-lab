@@ -4,6 +4,8 @@
 //   hlab decode <in> <out>                       inverse (self-describing)
 //   hlab compress <codec> <in> <out>             entropy coding back end
 //   hlab decompress <in> <out>
+//   hlab pack <pipeline-spec> <codec> <in> <archive>   one-step compressor (transforms + codec)
+//   hlab unpack <archive> <out>                       one-step decompressor (no options needed)
 //   hlab bench <pipeline-spec|none> <codec|none> <in>
 //        full round trip in memory, verified byte-for-byte; prints one JSON object
 //   hlab stats <in>                              dataset statistics (entropies, case/punct counts)
@@ -25,7 +27,7 @@ using namespace hlab;
 
 namespace {
 
-constexpr const char* kVersion = "hlab 0.1.0";
+constexpr const char* kVersion = "hlab 0.2.0";
 
 std::string json_escape(const std::string& s) {
     std::string r;
@@ -199,6 +201,16 @@ int main(int argc, char** argv) {
         }
         if (cmd == "decompress" && argc == 4) {
             write_file(argv[3], codec_decompress(read_file(argv[2])));
+            return 0;
+        }
+        // One-step archive: transform pipeline + codec. Everything needed to decode is in the
+        // archive, so `unpack` takes no options (Large Text Compression Benchmark rule).
+        if (cmd == "pack" && argc == 6) {
+            write_file(argv[5], codec_compress(argv[3], pipeline_encode(argv[2], read_file(argv[4]))));
+            return 0;
+        }
+        if (cmd == "unpack" && argc == 4) {
+            write_file(argv[3], pipeline_decode(codec_decompress(read_file(argv[2]))));
             return 0;
         }
         if (cmd == "bench" && argc == 5) return cmd_bench(argv[2], argv[3], argv[4]);

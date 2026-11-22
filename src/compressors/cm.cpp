@@ -69,7 +69,10 @@ public:
     // Returns a 16-entry bucket for hash h; slot 0 holds the checksum, slots 1..15 counters.
     uint32_t* bucket(uint32_t h) {
         const uint32_t chk = (h & 0xff) | 0x100;  // never 0, distinguishes from empty
-        const uint32_t i = (h >> 8) & mask_ & ~15u;
+        // h >> 8 supplies 24 index bits; tables above 2^24 entries take up to 4 more bits from a
+        // re-hash of h (bits <= 24 index exactly as before, keeping earlier results reproducible).
+        const uint32_t ext = (h * 0x9E3779B1u) >> 28;
+        const uint32_t i = ((h >> 8) | (ext << 24)) & mask_ & ~15u;
         uint32_t* a = base_ + i;
         if (a[0] == chk) return a;
         uint32_t* b = base_ + (i ^ 16u);

@@ -47,7 +47,7 @@ Bytes decode_stage(const Bytes& in);
 // Splits a pipeline spec on '+'. "none" or "" yields an empty list.
 std::vector<std::string> split_pipeline(const std::string& spec);
 
-Bytes pipeline_encode(const std::string& spec, const Bytes& in);
+Bytes pipeline_encode(const std::string& spec, Bytes in);
 Bytes pipeline_decode(const Bytes& in);
 
 // Per-stage decoders (reader positioned just after the stage-id byte).
