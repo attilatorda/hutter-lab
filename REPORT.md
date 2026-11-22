@@ -17,9 +17,11 @@ the single place that ties everything together.
 |---|---|
 | Hutter Prize record (to beat) | 100,424,672 bytes for enwik9 (fx2-cmix-T, Jul 2026); next win needs ≤ 99,420,425 |
 | Pending entries (not yet official) | ≈ 93.4 MB (cmix-neif 2.0) |
-| **Our best enwik9 result** | **159,622,558 bytes** (+ 37,803-byte decompressor = **159,660,361** benchmark total) |
+| **Our best enwik9 result** | **159,622,558 bytes** (archive only) |
+| Large Text Compression Benchmark total | 159,660,361 = archive + 37,803-byte zipped decompressor (counted once — LTCB rule) |
+| Hutter-format score (estimate, not official) | **159,698,221** = compressor zip + decompressor zip + archive + option lengths (see §11.1) |
 | **Our best enwik8 result** | **19,135,536 bytes** |
-| Where that stands | ≈ #90 of ~245 on Matt Mahoney's Large Text Compression Benchmark; ahead of lpaq1 and paq9a; 37% larger than the Hutter record |
+| Where that stands | ≈ #90 of ~245 on Matt Mahoney's Large Text Compression Benchmark; ahead of lpaq1 and paq9a. Against the Hutter record (100,424,672) our Hutter-format score is **59.0% larger** (equivalently, the record is 37.1% smaller than ours) |
 | Hutter Prize candidate? | **No.** Not realistic in a short project (see §2.4). |
 | Experiments | 7 registered experiments, 853 registered runs + ~30 ad-hoc/tuning runs, **all verified lossless** |
 | Code | C++20 compressor `hlab` (transforms + context mixing), 31 automated tests, Python tooling, MIT license |
@@ -367,6 +369,27 @@ zip (37,803 bytes), build instructions, result files, and a drafted email
 ([SUBMISSION_EMAIL.md](submissions/candidates/ltcb-hlab-0.2/SUBMISSION_EMAIL.md)).
 **Remaining steps (yours):** publish the source publicly (the benchmark requires a free download),
 fill in the link and your name, send to mattmahoneyfl@gmail.com.
+
+### 11.1 Benchmark total vs Hutter score — not interchangeable
+The two contests count different things, so the numbers must not be mixed:
+
+| | LTCB total | Hutter-format score S |
+|---|---:|---:|
+| Archive (enwik9 compressed) | 159,622,558 | 159,622,558 |
+| Decompressor (zipped source) | 37,803 | 37,803 |
+| Compressor (zipped source; same program) | — not counted | 37,803 |
+| Command-line options: `pack case:word+space:nl:8+dict:alpha:12000 cm:26:31` (51) + `unpack` (6) | — not counted (decompressor needs none) | 57 |
+| **Total** | **159,660,361** | **159,698,221** |
+
+How S was derived: the Hutter rules allow a compressor + decompressor + archive submission with
+S = comp + 2 × decomp + archive, reduced to 1 × decomp when compressor and decompressor are the same
+program (ours is: `hlab pack` / `hlab unpack`), so S = 2 × 37,803 + archive; option lengths are added
+to S. Caveats: (1) this is our reading of the rules, not an official score; (2) the rules ask for a
+**makefile** in a source zip — ours contains a one-line build command (BUILD.txt) instead, which would
+change the zip size by a small amount; (3) the 57 option bytes could be removed by hard-coding the
+configuration into the program. Resource use (64 min / 60 min, 4.6 GiB, one core, no temporary disk)
+is within the Hutter limits, but the score is 59.0% above the record, far from the required 1%
+improvement.
 
 ---
 

@@ -250,4 +250,6 @@ Times are wall-clock and noisy (other runs sometimes shared the CPU); sizes are 
 
   Decompressor = zip of source: 37,803 bytes → LTCB total **159,660,361**.
 * **Context.** Ahead of lpaq1 (164,515,595) and paq9a (165,207,117) on the LTCB table; ≈ #90 of
-  ~245 entries. The Hutter record (100,424,672 incl. compressor) is 37% smaller.
+  ~245 entries. Not comparable 1:1 with Hutter scores: in Hutter format (compressor + decompressor +
+  archive + option lengths) the estimate is 159,698,221 bytes, 59.0% larger than the record
+  100,424,672 (the record is 37.1% smaller). See REPORT.md §11.1.

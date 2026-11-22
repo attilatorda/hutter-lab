@@ -18,7 +18,7 @@ All sizes are exact and round-trip verified (SHA-256 / byte comparison).
 
 Compression 3,835 s, decompression 3,609 s (single thread, Ryzen 5 2600X), peak 4,287 / 4,683 MiB;
 SHA-256 verified. Estimated LTCB position ≈ #90 of ~245, between zcm 0.93 (159,363,208) and
-slim 23d (159,842,292). For scale: Hutter record 100,424,672 (37% smaller).
+slim 23d (159,842,292). For scale: our Hutter-format score (compressor + decompressor + archive + options, estimate) is 159,698,221 — 59.0% larger than the Hutter record 100,424,672 (see REPORT.md §11.1).
 
 ## Best on enwik8 (100,000,000 bytes)
 
