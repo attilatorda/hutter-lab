@@ -16,3 +16,6 @@ __pycache__/
 # editor
 .vscode/
 .idea/
+
+# personal to-do list (not part of the project)
+TODO.md

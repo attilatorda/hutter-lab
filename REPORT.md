@@ -437,4 +437,9 @@ table sizes ≤ 2^24, so all registered results remain reproducible with the cur
 
 Git history (local only, nothing pushed): `fcd90c2` framework + EXP-0001/0002 · `334359f`
 attribution tooling + EXP-0003..0005 · `bed4ecc` HIST/CAPS + EXP-0006/0007 · `85092b0` benchmark
-entry + hash-table fix · `5f0ed4c` enwik9 result · this report.
+entry + hash-table fix · `5f0ed4c` enwik9 result · `d6a014f` this report · `2553ba8` record
+comparison fix (59% larger) and LTCB total vs Hutter-format score (§11.1).
+
+Pre-publication check (2026-11-23): the submission zip's 20 source files are byte-identical to the
+repository; the current build has the same binary hash as the benchmark runs (`9de36dd99583`); 31/31
+tests pass; no datasets, archives or third-party code are tracked.
