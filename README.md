@@ -9,8 +9,9 @@ coders on several datasets, and documented whether they win or lose.
 
 > **Status (2026-11-22, end of session 1):** research infrastructure, 7 experiments (853
 > registered runs plus ~30 tuning runs, all verified), a context-mixing compressor (`hcm`). Large Text Compression Benchmark entry
-> prepared: **enwik9 159,622,558 bytes, enwik8 19,135,536 bytes** (`hlab pack
-> "case:word+space:nl:8+dict:alpha:12000" cm:26:31`; decompressor source zip 37,803 bytes) —
+> prepared: **enwik9 159,622,569 bytes, enwik8 19,135,536 bytes** (`hlab pack
+> "case:word+space:nl:8+dict:alpha:12000" cm:26:31`; hlab 0.2.1 since 2026-11-24, whose archives decode
+> on any platform; decompressor source zip 38,692 bytes) —
 > see [CURRENT_BEST.md](CURRENT_BEST.md). **No Hutter Prize
 > candidate exists**: the official record is 100,424,672 bytes for *enwik9* (fx2-cmix-T, 2026) and
 > pending entries reach ~93.4 MB — see [docs/hutter-prize/RULES_AND_RECORD.md](docs/hutter-prize/RULES_AND_RECORD.md)

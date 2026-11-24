@@ -1,0 +1,18 @@
+hlab 0.2.1 - build and run (Large Text Compression Benchmark entry)
+
+Build (any C++20 compiler; tested with MinGW-w64 g++ 13.2 on Windows 10):
+  g++ -O2 -std=c++20 -Isrc src/core/*.cpp src/transforms/*.cpp src/entropy/*.cpp src/compressors/*.cpp src/tools/hlab_main.cpp -o hlab
+  (Windows: add  -static -lpsapi)
+
+Compress:
+  hlab pack "case:word+space:nl:8+dict:alpha:12000" cm:26:31 enwik9 enwik9.hl
+Decompress (no options; everything needed is stored in the archive):
+  hlab unpack enwik9.hl enwik9.out
+
+License: MIT (see LICENSE).
+
+0.2.1 makes archives portable: exp and log in src/models/cm_parts.hpp are built from IEEE basic
+operations, so every conforming platform and C library computes the same model and decodes the
+same archive (tested: Windows MinGW-w64 g++ 13.2 and Linux g++ 13.5 make identical archives, and
+each decodes the other's). Build without -ffast-math and without FMA contraction (-ffp-contract=off,
+the GCC default with -std=c++20).

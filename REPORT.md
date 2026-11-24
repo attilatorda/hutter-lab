@@ -17,10 +17,10 @@ the single place that ties everything together.
 |---|---|
 | Hutter Prize record (to beat) | 100,424,672 bytes for enwik9 (fx2-cmix-T, Jul 2026); next win needs ≤ 99,420,425 |
 | Pending entries (not yet official) | ≈ 93.4 MB (cmix-neif 2.0) |
-| **Our best enwik9 result** | **159,622,558 bytes** (archive only) |
-| Large Text Compression Benchmark total | 159,660,361 = archive + 37,803-byte zipped decompressor (counted once — LTCB rule) |
-| Hutter-format score (estimate, not official) | **159,698,221** = compressor zip + decompressor zip + archive + option lengths (see §11.1) |
-| **Our best enwik8 result** | **19,135,536 bytes** |
+| **Our best enwik9 result** | **159,622,569 bytes** (archive only; hlab 0.2.1, +11 bytes against 0.2) |
+| Large Text Compression Benchmark total | 159,661,261 = archive + 38,692-byte zipped decompressor (counted once — LTCB rule) |
+| Hutter-format score (estimate, not official) | **159,700,010** = compressor zip + decompressor zip + archive + option lengths (see §11.1) |
+| **Our best enwik8 result** | **19,135,536 bytes** (hlab 0.2.1, the same size as 0.2) |
 | Where that stands | ≈ #90 of ~245 on Matt Mahoney's Large Text Compression Benchmark; ahead of lpaq1 and paq9a. Against the Hutter record (100,424,672) our Hutter-format score is **59.0% larger** (equivalently, the record is 37.1% smaller than ours) |
 | Hutter Prize candidate? | **No.** Not realistic in a short project (see §2.4). |
 | Experiments | 7 registered experiments, 853 registered runs + ~30 ad-hoc/tuning runs, **all verified lossless** |
@@ -279,9 +279,22 @@ space:nl:8 + dict:alpha:2048 with flags 15 = 2,169,601 bytes.
 |---|---:|---:|---:|---:|
 | enwik8 | 19,135,536 | 405 s | 406 s | 3,208 / 3,240 MiB |
 | enwik9 | **159,622,558** | 3,835 s | 3,609 s | 4,287 / 4,683 MiB |
+| enwik8, hlab 0.2.1 | 19,135,536 | 336 s | 329 s | 3,249 / 3,215 MiB |
+| enwik9, hlab 0.2.1 | **159,622,569** | 3,261 s | 3,259 s | 4,544 / 4,773 MiB |
 
-Decompressor (zipped source) 37,803 bytes; executable zip would be 716,494 bytes. Rebuilt from
-the zip in a clean directory and verified.
+hlab 0.2.1 (2026-11-24) makes the archives portable: 0.2's archives decode only with the same C
+library, because `std::exp` and `std::log` round differently in MinGW's UCRT and glibc (found on
+2026-11-23; see submissions/candidates/ltcb-hlab-0.2.1/PORTABILITY.md). 0.2.1 builds both from IEEE
+basic operations; Windows (g++ 13.2) and Linux (g++ 13.5) builds then make identical enwik7 archives
+and decode each other's. The usage text now lists `pack`/`unpack`, `dict:rev` and cm flags 16/32.
+The new exp and log differ from MinGW's in the last bit for a few inputs, so a few predictions
+change: enwik8 keeps its size, enwik9 grows by 11 bytes. 0.2.1's runs took 10–19% less time; they
+ran on the same machine but on another day with nothing else running, so the difference need not
+be the patch's.
+
+Decompressor (zipped source) 37,803 bytes for 0.2, 38,692 for 0.2.1; executable zip would be
+716,494 bytes. Both rebuilt from the zip in a clean directory and verified (0.2.1: the identical
+enwik7 archive).
 
 ---
 
@@ -364,26 +377,27 @@ capitalisation-state context; larger-than-12K dictionary on enwik8.
 ---
 
 ## 11. Benchmark submission (Large Text Compression Benchmark)
-Package: [submissions/candidates/ltcb-hlab-0.2/](submissions/candidates/ltcb-hlab-0.2/) — source
-zip (37,803 bytes), build instructions, result files, and a drafted email
-([SUBMISSION_EMAIL.md](submissions/candidates/ltcb-hlab-0.2/SUBMISSION_EMAIL.md)).
+Package: [submissions/candidates/ltcb-hlab-0.2.1/](submissions/candidates/ltcb-hlab-0.2.1/) — source
+zip (38,692 bytes), build instructions, result files, the portability note, and a drafted email
+([SUBMISSION_EMAIL.md](submissions/candidates/ltcb-hlab-0.2.1/SUBMISSION_EMAIL.md)). It replaces the
+0.2 package (kept in submissions/candidates/ltcb-hlab-0.2/), whose archives were not portable.
 **Remaining steps (yours):** publish the source publicly (the benchmark requires a free download),
-fill in the link and your name, send to mattmahoneyfl@gmail.com.
+fill in the link, send to mattmahoneyfl@gmail.com.
 
 ### 11.1 Benchmark total vs Hutter score — not interchangeable
 The two contests count different things, so the numbers must not be mixed:
 
 | | LTCB total | Hutter-format score S |
 |---|---:|---:|
-| Archive (enwik9 compressed) | 159,622,558 | 159,622,558 |
-| Decompressor (zipped source) | 37,803 | 37,803 |
-| Compressor (zipped source; same program) | — not counted | 37,803 |
+| Archive (enwik9 compressed) | 159,622,569 | 159,622,569 |
+| Decompressor (zipped source) | 38,692 | 38,692 |
+| Compressor (zipped source; same program) | — not counted | 38,692 |
 | Command-line options: `pack case:word+space:nl:8+dict:alpha:12000 cm:26:31` (51) + `unpack` (6) | — not counted (decompressor needs none) | 57 |
-| **Total** | **159,660,361** | **159,698,221** |
+| **Total** | **159,661,261** | **159,700,010** |
 
 How S was derived: the Hutter rules allow a compressor + decompressor + archive submission with
 S = comp + 2 × decomp + archive, reduced to 1 × decomp when compressor and decompressor are the same
-program (ours is: `hlab pack` / `hlab unpack`), so S = 2 × 37,803 + archive; option lengths are added
+program (ours is: `hlab pack` / `hlab unpack`), so S = 2 × 38,692 + archive; option lengths are added
 to S. Caveats: (1) this is our reading of the rules, not an official score; (2) the rules ask for a
 **makefile** in a source zip — ours contains a one-line build command (BUILD.txt) instead, which would
 change the zip size by a small amount; (3) the 57 option bytes could be removed by hard-coding the

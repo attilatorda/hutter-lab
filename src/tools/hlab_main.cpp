@@ -27,7 +27,7 @@ using namespace hlab;
 
 namespace {
 
-constexpr const char* kVersion = "hlab 0.2.0";
+constexpr const char* kVersion = "hlab 0.2.1";
 
 std::string json_escape(const std::string& s) {
     std::string r;
@@ -166,11 +166,16 @@ int cmd_stats(const std::string& path) {
 void usage() {
     std::fprintf(stderr,
                  "%s\nusage:\n  hlab encode <spec> <in> <out>\n  hlab decode <in> <out>\n  hlab compress <codec> <in> <out>\n"
-                 "  hlab decompress <in> <out>\n  hlab bench <spec|none> <codec|none> <in>\n  hlab stats <in>\n"
-                 "  hlab costmap <bits> <flags> <in> <out.f32>\n"
+                 "  hlab decompress <in> <out>\n"
+                 "  hlab pack <spec> <codec> <in> <archive>   (transforms + codec in one archive)\n"
+                 "  hlab unpack <archive> <out>              (no options needed)\n"
+                 "  hlab bench <spec|none> <codec|none> <in>\n  hlab stats <in>\n"
+                 "  hlab costmap <bits> <flags> <in> <out.f32>\n  hlab version\n"
                  "transform stages: case:{char,dbl,word,span,pred[:k]}  punct:{pair,exc,side}:<chars>\n"
-                 "                  sent:{fold,x}:<terminators>  dict:{freq,alpha}:<N>  space:nl:<m>\n"
-                 "codecs: store huff0 ac0 ac1 ac2 cm[:bits[:flags]]  (flags: 1 fold, 2 sparse, 4 text, 8 mix2)\n",
+                 "                  sent:{fold,x}:<terminators>  dict:{freq,alpha,rev}:<N>  space:nl:<m>\n"
+                 "codecs: store huff0 ac0 ac1 ac2 cm[:bits[:flags]]\n"
+                 "  (flags, added: 1 fold, 2 sparse, 4 text, 8 mix2, 16 hist, 32 caps)\n"
+                 "LTCB setting: hlab pack \"case:word+space:nl:8+dict:alpha:12000\" cm:26:31 enwik9 enwik9.hl\n",
                  kVersion);
 }
 

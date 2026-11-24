@@ -44,13 +44,49 @@ struct Counter {
     }
 };
 
+// ---- platform-independent exp and log ------------------------------------------------------
+// std::exp / std::log differ in the last bit between C libraries (MinGW-w64/UCRT vs glibc), and the
+// mixer learns from the unrounded squash value, so an archive made on one platform failed to decode
+// on the other. These use only IEEE basic operations plus floor/ldexp/frexp, which are exact
+// everywhere (assumes no FMA contraction: -ffp-contract=off, the GCC default with -std=c++20).
+constexpr double kLn2 = 0.693147180559945309417232121458;
+constexpr std::array<double, 15> kInvFact = [] {
+    std::array<double, 15> c{};
+    double f = 1.0;
+    for (int n = 0; n < 15; ++n) {
+        if (n > 0) f *= double(n);
+        c[size_t(n)] = 1.0 / f;
+    }
+    return c;
+}();
+inline double det_exp(double x) {
+    if (x > 700.0) x = 700.0;
+    if (x < -700.0) x = -700.0;
+    const double k = std::floor(x * (1.0 / kLn2) + 0.5);
+    const double r = x - k * kLn2;
+    double sum = kInvFact[14];
+    for (int n = 13; n >= 0; --n) sum = sum * r + kInvFact[size_t(n)];
+    return std::ldexp(sum, int(k));
+}
+inline double det_log(double y) {
+    int e = 0;
+    const double m = std::frexp(y, &e);
+    const double s = (m - 1.0) / (m + 1.0), s2 = s * s;
+    double term = s, sum = 0.0;
+    for (int n = 1; n <= 41; n += 2) {
+        sum += term / double(n);
+        term *= s2;
+    }
+    return 2.0 * sum + double(e) * kLn2;
+}
+
 // ---- logistic helpers ----------------------------------------------------------------------
 inline const std::array<float, 4096>& stretch_table() {
     static const std::array<float, 4096> t = [] {
         std::array<float, 4096> r{};
         for (int i = 0; i < 4096; ++i) {
             const double p = (i + 0.5) / 4096.0;
-            r[size_t(i)] = float(std::log(p / (1.0 - p)));
+            r[size_t(i)] = float(det_log(p / (1.0 - p)));
         }
         return r;
     }();
@@ -61,7 +97,7 @@ inline float stretch(int p16) { return stretch_table()[size_t(p16 >> 4)]; }
 inline float squashf(float x) {
     if (x > 20.f) x = 20.f;
     if (x < -20.f) x = -20.f;
-    return 1.0f / (1.0f + std::exp(-x));
+    return float(1.0 / (1.0 + det_exp(-double(x))));
 }
 inline int squash16(float x) {
     int p = int(squashf(x) * 65536.0f);

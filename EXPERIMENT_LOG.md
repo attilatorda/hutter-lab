@@ -253,3 +253,22 @@ Times are wall-clock and noisy (other runs sometimes shared the CPU); sizes are 
   ~245 entries. Not comparable 1:1 with Hutter scores: in Hutter format (compressor + decompressor +
   archive + option lengths) the estimate is 159,698,221 bytes, 59.0% larger than the record
   100,424,672 (the record is 37.1% smaller). See REPORT.md §11.1.
+
+## LTCB-02 — hlab 0.2.1: portable archives, enwik8 and enwik9 again
+* **Problem (2026-11-23).** A Linux build (Docker, g++ 13.5) could not decode a Windows archive:
+  `std::exp` and `std::log` round differently in MinGW's UCRT and glibc, and the mixer learns from
+  the unrounded squash value, so the two sides drift apart.
+* **Fix.** `det_exp` / `det_log` in src/models/cm_parts.hpp from IEEE basic operations (Horner
+  series after range reduction; atanh series on the mantissa), used by `stretch_table` and
+  `squashf`. Usage text updated; version string `hlab 0.2.1`. 31 tests pass.
+* **Cross-check.** Windows and Linux builds make identical enwik7 archives (2,117,375 B) and decode
+  each other's. The 38,692-byte source zip, built in a clean directory, gives the same archive.
+* **Results (separate processes, SHA-256 verified, nothing else running):**
+
+| file | archive | vs 0.2 | compress | decompress | peak memory (c / d) |
+|---|---:|---:|---:|---:|---:|
+| enwik8 | 19,135,536 | 0 | 336 s | 329 s | 3,249 / 3,215 MiB |
+| enwik9 | 159,622,569 | +11 | 3,261 s | 3,259 s | 4,544 / 4,773 MiB |
+
+  LTCB total 159,661,261 (archive + 38,692-byte zip); Hutter-format estimate 159,700,010.
+  Package: submissions/candidates/ltcb-hlab-0.2.1/ (replaces 0.2's).
